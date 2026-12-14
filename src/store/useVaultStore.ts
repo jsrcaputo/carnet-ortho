@@ -11,13 +11,14 @@ import {
 import { createDemoVault, createEmptyVault } from '../data/demoDataset';
 import {
   DEMO_PIN,
+  MODAL_RESET_STATE,
   readInitialTheme,
   THEME_STORAGE_KEY,
   type VaultStoreState,
 } from './vaultStoreTypes';
 
 export { DEMO_PIN } from './vaultStoreTypes';
-export type { ToastNotice, VaultStoreState } from './vaultStoreTypes';
+export type { QuickProbeContext, ToastNotice, VaultStoreState } from './vaultStoreTypes';
 
 export const useVaultStore = create<VaultStoreState>((set, get) => ({
   vault: null,
@@ -36,8 +37,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
   discreetMode: false,
   theme: readInitialTheme(),
   sidebarCollapsed: false,
-  quickModal: null,
-  saveModalOpen: false,
+  ...MODAL_RESET_STATE,
   toast: null,
 
   openDemoVault: async (posteMode = 'partage_ram') => {
@@ -59,7 +59,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       selectedEcoleId: 'toutes',
       selectedEleveId: null,
       discreetMode: false,
-      quickModal: null,
+      ...MODAL_RESET_STATE,
       toast: { message: 'Mode démo chargé (2 écoles, 12 élèves). NIP démo : 1234.', tone: 'info' },
     });
   },
@@ -90,6 +90,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       selectedEcoleId: 'toutes',
       selectedEleveId: null,
       discreetMode: false,
+      ...MODAL_RESET_STATE,
       toast: { message: `Coffre chiffré créé (${saved.fileName}).`, tone: 'success' },
     });
   },
@@ -112,6 +113,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       selectedEcoleId: 'toutes',
       selectedEleveId: null,
       discreetMode: false,
+      ...MODAL_RESET_STATE,
       toast: { message: `Coffre déchiffré (${fileName}).`, tone: 'success' },
     });
   },
@@ -153,8 +155,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       ramLockMeta: null,
       lockedBlob: sealed,
       isLocked: true,
-      quickModal: null,
-      saveModalOpen: false,
+      ...MODAL_RESET_STATE,
       toast: reason ? { message: reason, tone: 'warning' } : null,
     });
   },
@@ -191,8 +192,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       selectedEcoleId: 'toutes',
       selectedEleveId: null,
       discreetMode: false,
-      quickModal: null,
-      saveModalOpen: false,
+      ...MODAL_RESET_STATE,
       toast: { message: 'Coffre fermé et mémoire vive purgée.', tone: 'info' },
     }),
 
@@ -219,7 +219,20 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
     }),
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
   setSessionPosteMode: (sessionPosteMode) => set({ sessionPosteMode }),
-  setQuickModal: (quickModal) => set({ quickModal }),
+  setQuickModal: (modal) => {
+    if (modal === 'seance') set({ hotSessionOpen: true, hotSessionDispositifId: null });
+    else if (modal === 'pistage') set({ quickProbeOpen: true, quickProbeContext: null });
+    else if (modal === 'concertation') set({ quickCollabOpen: true });
+    else set(MODAL_RESET_STATE);
+  },
+  openHotSession: (dispositifId = null) =>
+    set({ hotSessionOpen: true, hotSessionDispositifId: dispositifId ?? null }),
+  closeHotSession: () => set({ hotSessionOpen: false, hotSessionDispositifId: null }),
+  openQuickProbe: (context = null) =>
+    set({ quickProbeOpen: true, quickProbeContext: context ?? null }),
+  closeQuickProbe: () => set({ quickProbeOpen: false, quickProbeContext: null }),
+  openQuickCollab: () => set({ quickCollabOpen: true }),
+  closeQuickCollab: () => set({ quickCollabOpen: false }),
   setSaveModalOpen: (saveModalOpen) => set({ saveModalOpen }),
   showToast: (message, tone = 'info') => set({ toast: { message, tone } }),
   clearToast: () => set({ toast: null }),

@@ -18,6 +18,11 @@ export interface RamLockMeta {
   usesPin: boolean;
 }
 
+export interface QuickProbeContext {
+  eleveId?: string;
+  dispositifId?: string;
+}
+
 export interface VaultStoreState {
   vault: VaultPayload | null;
   isDemo: boolean;
@@ -35,7 +40,11 @@ export interface VaultStoreState {
   discreetMode: boolean;
   theme: 'light' | 'dark';
   sidebarCollapsed: boolean;
-  quickModal: 'seance' | 'pistage' | 'concertation' | null;
+  hotSessionOpen: boolean;
+  hotSessionDispositifId: string | null;
+  quickProbeOpen: boolean;
+  quickProbeContext: QuickProbeContext | null;
+  quickCollabOpen: boolean;
   saveModalOpen: boolean;
   toast: ToastNotice | null;
 
@@ -68,10 +77,25 @@ export interface VaultStoreState {
   toggleSidebar: () => void;
   setSessionPosteMode: (mode: SessionPosteMode) => void;
   setQuickModal: (modal: 'seance' | 'pistage' | 'concertation' | null) => void;
+  openHotSession: (dispositifId?: string | null) => void;
+  closeHotSession: () => void;
+  openQuickProbe: (context?: QuickProbeContext | null) => void;
+  closeQuickProbe: () => void;
+  openQuickCollab: () => void;
+  closeQuickCollab: () => void;
   setSaveModalOpen: (open: boolean) => void;
   showToast: (message: string, tone?: ToastNotice['tone']) => void;
   clearToast: () => void;
 }
+
+export const MODAL_RESET_STATE = {
+  hotSessionOpen: false,
+  hotSessionDispositifId: null,
+  quickProbeOpen: false,
+  quickProbeContext: null,
+  quickCollabOpen: false,
+  saveModalOpen: false,
+};
 
 export function readInitialTheme(): 'light' | 'dark' {
   try {

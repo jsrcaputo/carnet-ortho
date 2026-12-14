@@ -2,6 +2,8 @@ import { LandingView } from './components/landing/LandingView';
 import { AppLayout } from './components/layout/AppLayout';
 import { LockScreen } from './components/layout/LockScreen';
 import { MilestonePlaceholder } from './components/placeholders/MilestonePlaceholder';
+import { TodayView } from './features/today/TodayView';
+import { WavesView } from './features/waves/WavesView';
 import { useSessionGuards } from './hooks/useSessionGuards';
 import { useVaultStore } from './store/useVaultStore';
 
@@ -10,6 +12,7 @@ export default function App() {
 
   const vault = useVaultStore((s) => s.vault);
   const isLocked = useVaultStore((s) => s.isLocked);
+  const activeView = useVaultStore((s) => s.activeView);
 
   if (isLocked) {
     return <LockScreen />;
@@ -21,7 +24,13 @@ export default function App() {
 
   return (
     <AppLayout>
-      <MilestonePlaceholder />
+      {activeView === 'aujourdhui' ? (
+        <TodayView />
+      ) : activeView === 'vagues' ? (
+        <WavesView />
+      ) : (
+        <MilestonePlaceholder />
+      )}
     </AppLayout>
   );
 }
