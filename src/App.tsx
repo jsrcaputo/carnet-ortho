@@ -1,28 +1,27 @@
-import { BookOpen } from 'lucide-react'
-import { create } from 'zustand'
-
-interface AppState {
-  ready: boolean
-}
-
-const useAppStore = create<AppState>(() => ({
-  ready: true,
-}))
+import { LandingView } from './components/landing/LandingView';
+import { AppLayout } from './components/layout/AppLayout';
+import { LockScreen } from './components/layout/LockScreen';
+import { MilestonePlaceholder } from './components/placeholders/MilestonePlaceholder';
+import { useSessionGuards } from './hooks/useSessionGuards';
+import { useVaultStore } from './store/useVaultStore';
 
 export default function App() {
-  const ready = useAppStore((state) => state.ready)
+  useSessionGuards();
+
+  const vault = useVaultStore((s) => s.vault);
+  const isLocked = useVaultStore((s) => s.isLocked);
+
+  if (isLocked) {
+    return <LockScreen />;
+  }
+
+  if (!vault) {
+    return <LandingView />;
+  }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-6 text-slate-900">
-      <div className="flex items-center gap-3">
-        <BookOpen className="h-8 w-8 text-indigo-600" />
-        <h1 className="text-3xl font-semibold tracking-tight">Carnet Ortho</h1>
-      </div>
-      {ready && (
-        <p className="mt-3 text-sm text-slate-600">
-          Environnement prêt (Vite, React, TypeScript, Tailwind CSS v4, Zustand, PWA).
-        </p>
-      )}
-    </main>
-  )
+    <AppLayout>
+      <MilestonePlaceholder />
+    </AppLayout>
+  );
 }
