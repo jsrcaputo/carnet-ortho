@@ -40,8 +40,8 @@ frame-ancestors 'none';
 
 ## 2. Chiffrement `.ortholock`, cycle de vie mémoire et sécurité
 
-### 2.1 Format du fichier coffre `.ortholock`
-Chaque coffre sauvegardé est un fichier JSON UTF-8 contenant une enveloppe chiffrée versionnée :
+### 2.1 Format du fichier du carnet `.ortholock`
+Chaque carnet enregistré est un fichier JSON UTF-8 contenant une enveloppe chiffrée versionnée :
 
 ```ts
 export interface OrtholockEnvelope {
@@ -73,13 +73,13 @@ export interface OrtholockEnvelope {
   - Délai configurable : `5`, `10` ou `15` minutes (`parametres.delaiVerrouillageMin`).
   - Un verrouillage (manuel via le bouton cadenas ou automatique après inactivité) **efface le payload déchiffré de l'état exposé** et conserve uniquement un tampon chiffré en mémoire vive (déverrouillable par le NIP salé PBKDF2 ou la phrase de passe) afin d'éviter la perte de travail non sauvegardé tout en protégeant l'écran.
 - **Mode Discret global** : activable/désactivable instantanément par clic sur l'icône œil en TopBar ou par les raccourcis **`Alt+M`**, **`Ctrl+Shift+H`** et **double `Échap`** (< 400 ms).
-- **Archivage annuel manuel (BAnQ règle 07-0800)** : aucune tâche ni minuterie de purge automatique. L'archivage passe par une action manuelle explicite (`Paramètres & Coffre → Archiver l'année scolaire`) produisant une archive `.ortholock` datée et basculant les élèves choisis à `statutArchive: true`.
+- **Archivage annuel manuel (BAnQ règle 07-0800)** : aucune tâche ni minuterie de purge automatique. L'archivage passe par une action manuelle explicite (`Paramètres → Fichier du carnet & sécurité → Archivage annuel manuel`) produisant une archive `.ortholock` datée et basculant les élèves choisis à `statutArchive: true`.
 
 ---
 
 ## 3. Modèle de données TypeScript (V1 + anticipation V2 sans migration)
 
-Tous les types vivent sous `src/types/` (fichiers < 250 lignes). Les entités **`ClasseTitulaire`**, **`DefinitionMesure`** (`depistage | pistage | normalise | tache_maison`, `seuilsParNiveau`) et **`MesureEleve`** (`fenetre`) sont présentes dès `schemaVersion: 1` pour permettre l'arrivée du module *Dépistage universel & Portrait de classe* en V2 **sans aucune migration de coffre**.
+Tous les types vivent sous `src/types/` (fichiers < 250 lignes). Les entités **`ClasseTitulaire`**, **`DefinitionMesure`** (`depistage | pistage | normalise | tache_maison`, `seuilsParNiveau`) et **`MesureEleve`** (`fenetre`) sont présentes dès `schemaVersion: 1` pour permettre l'arrivée du module *Dépistage universel & Portrait de classe* en V2 **sans aucune migration de carnet**.
 
 ```ts
 // === Types de base & référentiels ===
@@ -453,7 +453,7 @@ src/
 │   ├── defaultMeasures.ts             # Sondes/mesures de base & paramètres par défaut
 │   └── demoVault.ts                   # Générateur du jeu de données démo réaliste (2 écoles, 12 élèves...)
 ├── store/
-│   ├── useVaultStore.ts               # État coffre en mémoire, dirtyCount, actions CRUD
+│   ├── useVaultStore.ts               # État du carnet en mémoire, dirtyCount, actions CRUD
 │   ├── useUiStore.ts                  # Vue active (5 vues), école filtrée, Mode Discret, modales, thème
 │   └── useSessionSecurity.ts          # Hook verrouillage NIP, inactivité (5/10/15 min), beforeunload, raccourcis
 ├── services/
@@ -477,7 +477,7 @@ src/
     │   ├── bluezone/                  # SuiviSéances, PistageCBM, PortraitHabiletes, Collaboration
     │   └── shareable/                 # AidesTechnoPI, SynthesePortrait, AccesBilans
     ├── reports/                       # Vue 4 : Bilans & Suivi (éditeurs, Avis techno, SPI, PDF, CSV direction)
-    └── settings/                      # Vue 5 : Paramètres & Coffre (.ortholock, NIP, BAnQ, écoles, catalogues)
+    └── settings/                      # Vue 5 : Paramètres (Fichier du carnet & sécurité .ortholock, NIP, BAnQ, écoles, catalogues)
 ```
 
 ---
@@ -505,8 +505,8 @@ Accessible en **1 clic depuis `LandingView`** (sans mot de passe) pour évaluer 
 - **Types & Catalogues** : création de `src/types/*`, `src/data/skillsCatalog.ts` (6 domaines × 8–15 cibles + `refPDA_optionnelle`), `src/data/defaultMeasures.ts` et `src/data/demoVault.ts` (2 écoles, 12 élèves, 1 vague, 4 semaines de séances/pistage, 2 instantanés de Portrait d'habiletés/élève).
 - **Moteur crypto & persistance** : `src/crypto/ortholock.ts` (AES-256-GCM + PBKDF2 310 000), `src/crypto/pinLock.ts`, `src/crypto/fileHandle.ts` (File System Access API + fallback).
 - **Stores & Sécurité session** : `useVaultStore`, `useUiStore`, `useSessionSecurity` (NIP, minuterie inactivité 5/10/15 min, `beforeunload`, raccourcis Mode Discret `Alt+M`, `Ctrl+Shift+H`, double `Échap`).
-- **UI socle** : `LandingView` papier quadrillé SVG inline + ouverture/création coffre + démo 1 clic, `LockScreen`, `AppLayout` avec **Sidebar 5 vues** (1 seul état actif, renommage `Suivis & Groupes` en mode continu), **TopBar 1 ligne** (sélecteur d'école conditionnel, recherche globale, `+ Séance` / `+ Pistage` / `+ Concertation`, statut `.ortholock`, Mode Discret, NIP, thème clair/sombre).
-- **Critère de fin** : coffre `.ortholock` chiffré/déchiffré de bout en bout, mode démo navigable sur les 5 vues squelettes, `npx tsc --noEmit && npm run build` vert.
+- **UI socle** : `LandingView` papier quadrillé SVG inline + ouverture/création de carnet + démo 1 clic, `LockScreen`, `AppLayout` avec **Sidebar 5 vues** (1 seul état actif, renommage `Suivis & Groupes` en mode continu), **TopBar 1 ligne** (sélecteur d'école conditionnel, recherche globale, `+ Séance` / `+ Pistage` / `+ Concertation`, statut `.ortholock`, Mode Discret, NIP, thème clair/sombre).
+- **Critère de fin** : carnet `.ortholock` chiffré/déchiffré de bout en bout, mode démo navigable sur les 5 vues squelettes, `npx tsc --noEmit && npm run build` vert.
 
 ### Jalon 2 — `Aujourd'hui`, Mode « À chaud » & `Vagues & Groupes`
 - **Vue `Aujourd'hui`** : cartes séances du jour (ouverture 1 clic Mode « À chaud ») + 4 panneaux d'alertes opérationnelles (pistages en retard, consentements manquants, bilans à compléter, révisions PI).
@@ -520,8 +520,8 @@ Accessible en **1 clic depuis `LandingView`** (sans mot de passe) pour évaluer 
 - **Portrait évolutif d'habiletés (`InstantaneHabiletes`)** : sous-onglet côté *Dossier bleu*, activation modulaire des blocs par élève + ajout de cibles maison (`refPDA_optionnelle`), échelle cliquable 5 niveaux 100 % orthopédagogique (aucune échelle MEQ), duplication `Nouvel état des lieux`, comparateur visuel (gains, habiletés stagnantes > 8 semaines, régressions), **graphique SVG par sous-domaine**, aide-mémoire discret non destructif du dernier étayage en séance, et bouton de poussée de synthèse interprétée vers *Synthèses & Partage*.
 - **Critère de fin** : fiche élève complète avec courbe CBM + Portrait d'habiletés comparatif fonctionnels en clair, sombre et Mode Discret.
 
-### Jalon 4 — `Bilans & Suivi`, Exports SPI/PDF/Avis techno & `Paramètres & Coffre`
+### Jalon 4 — `Bilans & Suivi`, Exports SPI/PDF/Avis techno & `Paramètres`
 - **Vue `Bilans & Suivi`** : éditeurs de bilans (`fin_vague`, `fin_etape`, `annuel`), gabarit **`Avis orthopédagogique (aides technologiques)`** pré-rempli avec l'historique factuel des interventions préalables, **Fiche titulaire 1 page « Pont vers la classe »**, générateur **Copier-coller SPI** (Capacités / Besoins / Objectifs / Moyens / Suivi), journal global de collaboration, et **export CSV agrégé sans noms** pour la direction.
 - **Garde-fous d'export** : exécution systématique du **contrôle anti-tiers**, exclusion structurelle de toute Zone Bleue et `estNormalise: true`, bannière de rappel Loi 25, et feuilles `@media print` propres (format Lettre).
-- **Vue `Paramètres & Coffre`** : gestion `.ortholock` (sauvegarde, changement de phrase de passe, export/import), configuration NIP et délai d'inactivité (5/10/15 min), **archivage annuel manuel BAnQ règle 07-0800** (zéro purge auto), gestion des écoles/classes/années, mode d'organisation (`rai_vagues | continu_retrait | hybride`), libellé de cycle, échelle d'étayage, et gestion des catalogues de mesures/cibles.
+- **Vue `Paramètres`** : section *Fichier du carnet & sécurité* (`.ortholock` : enregistrement, changement de phrase de passe, export/import), configuration NIP et délai d'inactivité (5/10/15 min), **archivage annuel manuel BAnQ règle 07-0800** (zéro purge auto), gestion des écoles/classes/années, mode d'organisation (`rai_vagues | continu_retrait | hybride`), libellé de cycle, échelle d'étayage, et gestion des catalogues de mesures/cibles.
 - **Critère de fin** : tous les livrables partageables validés sans fuite Zone Bleue ni nom de tiers, CSP strict vérifié, tous fichiers `< 250 lignes`, build PWA offline complet.

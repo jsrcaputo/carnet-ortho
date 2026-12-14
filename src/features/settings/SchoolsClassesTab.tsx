@@ -47,7 +47,7 @@ export function SchoolsClassesTab() {
 
   const handleDeleteEcole = (id: string) => {
     if (vault.ecoles.length <= 1) {
-      showToast('Au moins une école doit demeurer active dans le coffre.', 'warning');
+      showToast('Au moins une école doit demeurer active dans le carnet.', 'warning');
       return;
     }
     const used = vault.eleves.some((e) => e.ecoleId === id);

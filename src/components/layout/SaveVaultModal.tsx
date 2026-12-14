@@ -49,7 +49,7 @@ export function SaveVaultModal() {
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <Save className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            Sauvegarder le coffre chiffré (.ortholock)
+            Enregistrer le carnet chiffré (.ortholock)
           </h2>
           <button
             type="button"

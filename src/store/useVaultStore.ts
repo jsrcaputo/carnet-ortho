@@ -71,7 +71,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       fileHandle: saved.handle,
       ramLockMeta,
       lastSavedAt: envelope.savedAt,
-      toast: { message: `Coffre chiffré créé (${saved.fileName}).`, tone: 'success' },
+      toast: { message: `Carnet chiffré créé (${saved.fileName}).`, tone: 'success' },
     });
   },
 
@@ -87,7 +87,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       fileHandle: handle,
       ramLockMeta,
       lastSavedAt: envelope.savedAt,
-      toast: { message: `Coffre déchiffré (${fileName}).`, tone: 'success' },
+      toast: { message: `Carnet ouvert (${fileName}).`, tone: 'success' },
     });
   },
 
@@ -106,8 +106,8 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       saveModalOpen: false,
       toast: {
         message: saved.usedFallbackDownload
-          ? `Coffre exporté (${saved.fileName}).`
-          : `Coffre sauvegardé (${saved.fileName}).`,
+          ? `Carnet exporté (${saved.fileName}).`
+          : `Carnet enregistré (${saved.fileName}).`,
         tone: 'success',
       },
     });
@@ -160,7 +160,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       },
       lockedBlob: null,
       isLocked: false,
-      toast: { message: 'Session déverrouillée.', tone: 'success' },
+      toast: { message: 'Carnet déverrouillé.', tone: 'success' },
     });
   },
 
@@ -179,7 +179,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       selectedEleveId: null,
       discreetMode: false,
       ...MODAL_RESET_STATE,
-      toast: { message: 'Coffre fermé et mémoire vive purgée.', tone: 'info' },
+      toast: { message: 'Carnet fermé et mémoire vive purgée.', tone: 'info' },
     }),
 
   updateVault: (updater) => {

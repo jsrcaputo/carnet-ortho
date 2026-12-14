@@ -106,7 +106,7 @@ function assertValidEnvelope(parsed: unknown): OrtholockEnvelope {
     typeof obj.ivBase64 !== 'string' ||
     typeof obj.ciphertextBase64 !== 'string'
   ) {
-    throw new Error('Ce fichier n’est pas un coffre Carnet Ortho (.ortholock) reconnu.');
+    throw new Error('Ce fichier n’est pas un carnet Carnet Ortho (.ortholock) reconnu.');
   }
   return parsed as OrtholockEnvelope;
 }
@@ -139,7 +139,7 @@ export async function decryptVaultWithPassphrase(
     );
     const payload = JSON.parse(decoder.decode(decryptedBuffer)) as VaultPayload;
     if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.eleves)) {
-      throw new Error('Structure interne du coffre invalide.');
+      throw new Error('Structure interne du carnet invalide.');
     }
     return { payload, key, envelope };
   } catch {
@@ -240,8 +240,8 @@ export async function unsealLockedPayload(
   } catch {
     throw new Error(
       blob.usesPin
-        ? 'NIP incorrect. Impossible de déverrouiller la session.'
-        : 'Phrase de passe incorrecte. Impossible de déverrouiller la session.',
+        ? 'NIP incorrect. Impossible de déverrouiller le carnet.'
+        : 'Phrase de passe incorrecte. Impossible de déverrouiller le carnet.',
     );
   }
 }

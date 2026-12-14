@@ -14,15 +14,15 @@ export function SettingsView() {
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight">Paramètres & Coffre</h1>
+          <h1 className="text-lg font-semibold tracking-tight">Paramètres</h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Sécurité .ortholock, archivage manuel BAnQ, gestion multi-écoles et réglages propres à votre CSS.
+            Fichier du carnet (.ortholock), archivage manuel BAnQ, gestion multi-écoles et réglages propres à votre CSS.
           </p>
         </div>
 
         <div className="inline-flex flex-wrap rounded-md border border-slate-200 bg-white p-0.5 dark:border-slate-800 dark:bg-slate-900">
           {([
-            ['coffre', 'Coffre & Sécurité', ShieldCheck],
+            ['coffre', 'Fichier du carnet & sécurité', ShieldCheck],
             ['ecoles', 'Écoles & Classes', Building2],
             ['config', 'Organisation', Sliders],
             ['catalogues', 'Catalogues', BookOpen],

@@ -34,7 +34,7 @@ export interface SaveVaultFileResult {
 
 const ORTHOLOCK_PICKER_TYPES = [
   {
-    description: 'Coffre chiffré Carnet Ortho (.ortholock)',
+    description: 'Carnet chiffré Carnet Ortho (.ortholock)',
     accept: { 'application/json': ['.ortholock'] },
   },
 ];

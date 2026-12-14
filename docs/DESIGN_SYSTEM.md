@@ -55,13 +55,13 @@ Tous les tokens sont déclarés dans `src/index.css` via `@theme` et des variabl
 ## 4. Architecture de mise en page (*Layouts*)
 
 ### 4.1 `LandingView` — Papier quadrillé SVG inline
-Écran d'accueil affiché lorsqu'aucun coffre `.ortholock` n'est ouvert (aligné sur *Carnet de notes / Ma Planif / Carnet-TES*) :
+Écran d'accueil affiché lorsqu'aucun carnet `.ortholock` n'est ouvert (aligné sur *Carnet de notes / Ma Planif / Carnet-TES*) :
 - **Fond papier quadrillé SVG inline** : motif `<pattern>` SVG léger (quadrillage `24px × 24px`, traits `slate-200/70` en clair, `slate-800/60` en sombre, marge subtile ou repères fins), **0 fichier image externe**.
 - **Bloc central compact** (`max-w-lg`) :
   - En-tête sobre : emblème Indigo + titre **Carnet Ortho** + sous-titre *« Suivi orthopédagogique local-first · Préscolaire et primaire (Québec) »*.
   - 3 cartes/boutons d'entrée hiérarchisés :
-    1. **Ouvrir un coffre `.ortholock`** (action principale Indigo, sélection fichier + phrase de passe).
-    2. **Créer un nouveau coffre chiffré** (action secondaire, création avec phrase de passe et NIP de verrouillage).
+    1. **Ouvrir un carnet (`.ortholock`)** (action principale Indigo, sélection fichier + phrase de passe).
+    2. **Nouveau carnet** (action secondaire, création avec phrase de passe et NIP de verrouillage).
     3. **Essayer la démo en 1 clic** (accès instantané sans mot de passe au jeu de données complet : 2 écoles, 12 élèves, 4 semaines de suivi, 2 instantanés de Portrait d'habiletés ; active un discret bandeau d'information *« Mode démo actif — données fictives »* en haut de l'application).
   - Pied de carte : 3 pastilles factuelles sobres (`100 % hors ligne`, `Chiffrement AES-256-GCM`, `Zéro serveur · Loi 25`).
 
@@ -72,7 +72,7 @@ Tous les tokens sont déclarés dans `src/index.css` via `@theme` et des variabl
   2. `Vagues & Groupes` — libellé dynamique **`Suivis & Groupes`** lorsque `modeOrganisation === 'continu_retrait'` (`Layers`)
   3. `Élèves` (`Users`)
   4. `Bilans & Suivi` (`FileText`)
-  5. `Paramètres & Coffre` (`Settings`)
+  5. `Paramètres` (`Settings`)
 - **Règle d'état actif unique** : une seule entrée à la fois porte l'état actif (`bg-indigo-50 text-indigo-700 font-medium border-l-2 border-indigo-600` en clair ; `bg-indigo-950/60 text-indigo-300 border-l-2 border-indigo-400` en sombre). Les entrées inactives restent en neutre `slate-600` / `slate-400`.
 - Pied de Sidebar minimal : version locale + indicateur discret du mode d'organisation actif (`RàI` / `Continu` / `Hybride`).
 
@@ -81,7 +81,7 @@ Une seule barre horizontale fixe en haut de la zone de contenu, sans retour à l
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ [Sélecteur École*] │ [🔍 Rechercher élève, ÉL-014, classe...] │ +Séance +Pistage +Concert. │ ● Sauv. │ 👁 │ 🔒 │ ☀ │
+│ [Sélecteur École*] │ [🔍 Rechercher élève, ÉL-014, classe...] │ +Séance +Pistage +Concert. │ ● Enreg.│ 👁 │ 🔒 │ ☀ │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
   * Affiché uniquement si ecoles.length >= 2
 ```
@@ -91,8 +91,8 @@ Une seule barre horizontale fixe en haut de la zone de contenu, sans retour à l
 | **Gauche (conditionnel)** | Sélecteur d'école | **Masqué si 1 seule école**. Si ≥ 2 écoles : menu déroulant compact (`Toutes les écoles` + nom de chaque école) filtrant immédiatement toutes les vues. |
 | **Centre-gauche** | Recherche globale | Champ compact (`/` ou `Ctrl+K`) recherchant en temps réel par prénom, nom, `codeDiscret` (`ÉL-014`) et `nomGroupe` (classe). Résultats en popover clavier (`↑/↓/Entrée`) ouvrant directement la fiche élève ou le groupe. En Mode Discret, affiche uniquement les codes discrets. |
 | **Centre-droit** | 3 actions rapides | `+ Séance` (ouvre la modale Mode « À chaud »), `+ Pistage` (ouvre la modale rapide de saisie CBM), `+ Concertation` (ouvre la modale rapide de `JournalCollaboration`). |
-| **Droite** | Statut `.ortholock` | Pastille compacte : `Sauvegardé` (vert discret) ou `X modifs non enregistrées` (ambre cliquable déclenchant la sauvegarde immédiate `.ortholock`). Déclenche aussi l'alerte navigateur `beforeunload` si `modifsNonEnregistrees > 0`. |
-| **Extrême droite** | Sécurité & thème | 1. **Bouton œil — Mode Discret** (`Eye` / `EyeOff`, surligné Indigo quand actif ; infobulle `Alt+M · Ctrl+Shift+H · 2× Échap`).<br>2. **Bouton Cadenas — Verrouillage NIP** (`Lock`, purge immédiate de la session active vers l'écran NIP).<br>3. **Bascule thème** clair/sombre (`Sun` / `Moon`). |
+| **Droite** | Statut `.ortholock` | Pastille compacte : `Enregistré` (vert discret) ou `X modifs non enregistrées` (ambre cliquable déclenchant l'enregistrement immédiat `.ortholock`). Déclenche aussi l'alerte navigateur `beforeunload` si `modifsNonEnregistrees > 0`. |
+| **Extrême droite** | Sécurité & thème | 1. **Bouton œil — Mode Discret** (`Eye` / `EyeOff`, surligné Indigo quand actif ; infobulle `Alt+M · Ctrl+Shift+H · 2× Échap`).<br>2. **Bouton Cadenas — Verrouiller le carnet** (`Lock`, purge immédiate de la clé active vers l'écran NIP).<br>3. **Bascule thème** clair/sombre (`Sun` / `Moon`). |
 
 ---
 
@@ -161,6 +161,6 @@ Tous les graphiques sont des composants React `<svg>` purs (zéro dépendance ex
      - masque ou floute (`blur-sm select-none` + libellé `Masqué — Mode Discret`) les annotations sensibles / détails nominatifs et désactive les infobulles détaillées afin qu'aucune donnée sensible ne soit lisible par-dessus l'épaule en classe.
 
 ### 5.5 Alertes déontologiques, contrôle anti-tiers et impression PDF
-- **Contrôle anti-tiers** : avant tout export PDF, Fiche titulaire ou copie SPI, un encart rose liste chaque prénom/nom d'un autre élève du coffre détecté dans le texte (avec surlignage) et demande correction ou confirmation explicite.
+- **Contrôle anti-tiers** : avant tout export PDF, Fiche titulaire ou copie SPI, un encart rose liste chaque prénom/nom d'un autre élève du carnet détecté dans le texte (avec surlignage) et demande correction ou confirmation explicite.
 - **Rappel Loi 25 obligatoire** : encart ambre compact au-dessus du bouton d'export final : *« Document contenant des renseignements personnels — enregistrer uniquement dans l'environnement autorisé par votre CSS ; ne jamais transmettre de résultats de dépistage universel à la maison. »*
 - **Feuille de style `@media print`** : format Lettre nord-américain (`8.5in × 11in`, marges `1.5cm`), masquage total de la Sidebar, de la TopBar et des éléments de Zone Bleue, typographie noire haute lisibilité, en-tête institutionnel neutre (école, année scolaire, date, type de document) et pied de page *« Document orthopédagogique partageable — Résultats interprétés (Carnet Ortho) »*.

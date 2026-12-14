@@ -74,13 +74,13 @@ export function useSessionGuards(): void {
     if (!vault || isLocked) return;
     const timeoutMs = delayMin * 60 * 1000;
     let timerId = window.setTimeout(() => {
-      void lockVault(`Session verrouillée après ${delayMin} min d’inactivité (clé purgée de la RAM).`);
+      void lockVault(`Carnet verrouillé après ${delayMin} min d’inactivité (clé purgée de la RAM).`);
     }, timeoutMs);
 
     const resetTimer = () => {
       window.clearTimeout(timerId);
       timerId = window.setTimeout(() => {
-        void lockVault(`Session verrouillée après ${delayMin} min d’inactivité (clé purgée de la RAM).`);
+        void lockVault(`Carnet verrouillé après ${delayMin} min d’inactivité (clé purgée de la RAM).`);
       }, timeoutMs);
     };
 

@@ -26,6 +26,6 @@ export function getNavItems(modeOrganisation: ModeOrganisation): NavItemConfig[]
     { id: 'vagues', label: wavesLabel, shortLabel: wavesShort, icon: Layers },
     { id: 'eleves', label: 'Élèves', shortLabel: 'Élèves', icon: Users },
     { id: 'bilans', label: 'Bilans & Suivi', shortLabel: 'Bilans', icon: FileText },
-    { id: 'parametres', label: 'Paramètres & Coffre', shortLabel: 'Coffre', icon: Settings },
+    { id: 'parametres', label: 'Paramètres', shortLabel: 'Paramètres', icon: Settings },
   ];
 }

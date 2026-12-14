@@ -40,9 +40,9 @@ export function LockScreen() {
             <Lock className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-base font-semibold">Session verrouillée</h1>
+            <h1 className="text-base font-semibold">Carnet verrouillé</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              {fileName ?? 'Coffre .ortholock'}
+              {fileName ?? 'Carnet .ortholock'}
             </p>
           </div>
         </div>

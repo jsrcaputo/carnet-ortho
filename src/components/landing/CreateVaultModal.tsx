@@ -60,7 +60,7 @@ export function CreateVaultModal({ posteMode, onClose }: CreateVaultModalProps) 
         className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Nouveau coffre chiffré (.ortholock)</h2>
+          <h2 className="text-sm font-semibold">Nouveau carnet (.ortholock)</h2>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600">
             <X className="h-4 w-4" />
           </button>

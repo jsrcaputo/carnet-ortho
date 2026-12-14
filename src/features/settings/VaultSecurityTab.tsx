@@ -64,24 +64,24 @@ export function VaultSecurityTab() {
 
   return (
     <div className="space-y-4">
-      {/* Statut du coffre .ortholock */}
+      {/* Statut du fichier du carnet .ortholock */}
       <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-1.5 text-sm font-semibold">
               <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-              Coffre chiffré local (.ortholock)
+              Fichier du carnet & sécurité (.ortholock)
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Fichier : <code className="font-mono">{fileName ?? 'Non enregistré'}</code> ·{' '}
               {dirtyCount > 0
                 ? `${dirtyCount} modification(s) non enregistrée(s)`
                 : 'Toutes les modifications sont enregistrées'}
-              {lastSavedAt ? ` · Dernière sauvegarde : ${lastSavedAt.slice(0, 16).replace('T', ' ')}` : ''}
+              {lastSavedAt ? ` · Dernier enregistrement : ${lastSavedAt.slice(0, 16).replace('T', ' ')}` : ''}
             </p>
             {isDemo && (
               <p className="mt-1 text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                Mode démo actif (données fictives). Sauvegardez en .ortholock pour en faire votre coffre ou fermez la session pour créer un coffre vierge.
+                Mode démo actif (données fictives). Enregistrez en .ortholock pour en faire votre carnet ou quittez la démo pour créer un nouveau carnet vierge.
               </p>
             )}
           </div>
@@ -92,21 +92,21 @@ export function VaultSecurityTab() {
               onClick={() => setSaveModalOpen(true)}
               className="inline-flex h-8 items-center gap-1.5 rounded-md bg-indigo-600 px-3 text-xs font-medium text-white hover:bg-indigo-700"
             >
-              <Save className="h-3.5 w-3.5" /> Sauvegarder / Télécharger .ortholock
+              <Save className="h-3.5 w-3.5" /> Enregistrer / Télécharger .ortholock
             </button>
             <button
               type="button"
-              onClick={() => void lockVault('Session verrouillée manuellement (clé purgée).')}
+              onClick={() => void lockVault('Carnet verrouillé manuellement (clé purgée).')}
               className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-300 px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
             >
-              <Lock className="h-3.5 w-3.5" /> Verrouiller
+              <Lock className="h-3.5 w-3.5" /> Verrouiller le carnet
             </button>
             <button
               type="button"
               onClick={closeVault}
               className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-300 px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
             >
-              <LogOut className="h-3.5 w-3.5" /> {isDemo ? 'Quitter la démo' : 'Fermer le coffre'}
+              <LogOut className="h-3.5 w-3.5" /> {isDemo ? 'Quitter la démo' : 'Fermer le carnet'}
             </button>
           </div>
         </div>
@@ -140,7 +140,7 @@ export function VaultSecurityTab() {
               }`}
             >
               <HardDrive className="h-4 w-4 shrink-0" />
-              <span><strong>Poste personnel</strong><br />Coffre local</span>
+              <span><strong>Poste personnel</strong><br />Carnet local</span>
             </button>
           </div>
 
@@ -189,10 +189,10 @@ export function VaultSecurityTab() {
         >
           <h3 className="flex items-center gap-1.5 text-sm font-semibold">
             <KeyRound className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            Changer la phrase de passe du coffre
+            Changer la phrase de passe du carnet
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Re-chiffre intégralement votre coffre en AES-256-GCM (PBKDF2 310 000 itérations, sel et IV neufs).
+            Re-chiffre intégralement votre carnet en AES-256-GCM (PBKDF2 310 000 itérations, sel et IV neufs).
           </p>
           <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
             Nouvelle phrase de passe (min. 8 caractères)

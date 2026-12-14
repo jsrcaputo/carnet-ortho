@@ -122,7 +122,7 @@ export function LandingView() {
               <HardDrive className="h-4 w-4 shrink-0" />
               <span>
                 <strong className="block font-medium">Poste personnel</strong>
-                Coffre .ortholock local
+                Carnet .ortholock local
               </span>
             </button>
           </div>
@@ -143,7 +143,7 @@ export function LandingView() {
           >
             <span className="flex items-center gap-2.5">
               <FolderOpen className="h-4 w-4" />
-              Ouvrir un coffre .ortholock
+              Ouvrir un carnet (.ortholock)
             </span>
             <span className="font-mono text-xs text-indigo-200">AES-256</span>
           </button>
@@ -158,7 +158,7 @@ export function LandingView() {
           >
             <span className="flex items-center gap-2.5">
               <PlusCircle className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-              Créer un nouveau coffre chiffré
+              Nouveau carnet
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400">Phrase + NIP</span>
           </button>

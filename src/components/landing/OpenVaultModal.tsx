@@ -53,7 +53,7 @@ export function OpenVaultModal({ file, posteMode, onClose }: OpenVaultModalProps
         </div>
 
         <label className="mt-4 block text-xs font-medium text-slate-600 dark:text-slate-400">
-          Phrase de passe du coffre
+          Phrase de passe du carnet
           <input
             type="password"
             autoFocus
@@ -79,7 +79,7 @@ export function OpenVaultModal({ file, posteMode, onClose }: OpenVaultModalProps
             disabled={busy || passphrase.length < 4}
             className="rounded-md bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            {busy ? 'Déchiffrement…' : 'Ouvrir le coffre'}
+            {busy ? 'Déchiffrement…' : 'Ouvrir le carnet'}
           </button>
         </div>
       </form>

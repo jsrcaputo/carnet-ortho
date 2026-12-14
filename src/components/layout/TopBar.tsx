@@ -82,11 +82,11 @@ export function TopBar() {
         </button>
       </div>
 
-      {/* Statut coffre .ortholock */}
+      {/* Statut carnet .ortholock */}
       <button
         type="button"
         onClick={() => setSaveModalOpen(true)}
-        title="Enregistrer le coffre chiffré .ortholock"
+        title="Enregistrer le carnet chiffré (.ortholock)"
         className={`ml-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium tabular-nums transition ${
           dirtyCount > 0
             ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
@@ -104,7 +104,7 @@ export function TopBar() {
         ) : (
           <>
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Sauvegardé</span>
+            <span className="hidden sm:inline">Enregistré</span>
           </>
         )}
       </button>
@@ -128,8 +128,8 @@ export function TopBar() {
       {/* Verrouillage NIP manuel */}
       <button
         type="button"
-        onClick={() => void lockVault('Session verrouillée manuellement (clé purgée de la RAM).')}
-        title="Verrouiller la session (NIP)"
+        onClick={() => void lockVault('Carnet verrouillé manuellement (clé purgée de la RAM).')}
+        title="Verrouiller le carnet (NIP)"
         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         <Lock className="h-3.5 w-3.5" />

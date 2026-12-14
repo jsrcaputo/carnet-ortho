@@ -25,7 +25,7 @@ function containsWholeWord(normalizedText: string, normalizedTerm: string): bool
 
 /**
  * Contrôle anti-tiers en temps réel (LAI art. 62) :
- * détecte si le prénom, le nom ou le nom complet d'un autre élève du coffre
+ * détecte si le prénom, le nom ou le nom complet d'un autre élève du carnet
  * apparaît dans une micro-note individuelle, une note de portrait ou un champ partageable.
  */
 export function detectThirdPartyNames(

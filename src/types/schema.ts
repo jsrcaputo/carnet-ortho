@@ -27,7 +27,7 @@ export * from './orgStudent';
 export * from './intervention';
 export * from './assessment';
 
-/** Contenu complet d'un coffre .ortholock (schemaVersion 1, prêt pour V2 sans migration) */
+/** Contenu complet d'un carnet .ortholock (schemaVersion 1, prêt pour V2 sans migration) */
 export interface VaultPayload {
   schemaVersion: 1;
   ecoles: Ecole[];
