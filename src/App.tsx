@@ -2,6 +2,7 @@ import { LandingView } from './components/landing/LandingView';
 import { AppLayout } from './components/layout/AppLayout';
 import { LockScreen } from './components/layout/LockScreen';
 import { MilestonePlaceholder } from './components/placeholders/MilestonePlaceholder';
+import { StudentsView } from './features/students/StudentsView';
 import { TodayView } from './features/today/TodayView';
 import { WavesView } from './features/waves/WavesView';
 import { useSessionGuards } from './hooks/useSessionGuards';
@@ -28,6 +29,8 @@ export default function App() {
         <TodayView />
       ) : activeView === 'vagues' ? (
         <WavesView />
+      ) : activeView === 'eleves' ? (
+        <StudentsView />
       ) : (
         <MilestonePlaceholder />
       )}

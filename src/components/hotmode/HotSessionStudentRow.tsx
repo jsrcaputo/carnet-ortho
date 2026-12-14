@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Activity, AlertTriangle, Lock, MessageSquarePlus } from 'lucide-react';
 import type {
   CodePresence,
@@ -6,6 +6,9 @@ import type {
   NiveauEtayageConfig,
 } from '../../types/schema';
 import { getStudentDisplayName } from '../../services/sessionSelectors';
+import { useVaultStore } from '../../store/useVaultStore';
+import { detectThirdPartyNames } from '../../utils/antiTiers';
+import { AntiTiersBanner } from '../common/AntiTiersBanner';
 
 export interface StudentSessionDraft {
   eleveId: string;
@@ -54,9 +57,14 @@ export function HotSessionStudentRow({
   onChange,
   onQuickProbe,
 }: HotSessionStudentRowProps) {
+  const allEleves = useVaultStore((s) => s.vault?.eleves ?? []);
   const [noteOpen, setNoteOpen] = useState(draft.microNoteConfidentielle.length > 0);
   const isAbsent = draft.presence === 'A' || draft.presence === 'S';
   const missingConsent = eleve.consentementEclaire.statut !== 'signe';
+  const antiTiersMatches = useMemo(
+    () => detectThirdPartyNames(draft.microNoteConfidentielle, eleve.id, allEleves),
+    [draft.microNoteConfidentielle, eleve.id, allEleves],
+  );
 
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
@@ -183,6 +191,7 @@ export function HotSessionStudentRow({
             placeholder="Stratégie observée, type d’erreur, ajustement d’étayage…"
             className="w-full resize-none rounded border border-blue-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:outline-none dark:border-blue-900 dark:bg-slate-950 dark:text-slate-100"
           />
+          <AntiTiersBanner matches={antiTiersMatches} discreetMode={discreetMode} />
         </div>
       )}
     </div>
