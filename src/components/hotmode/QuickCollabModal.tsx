@@ -24,6 +24,7 @@ export function QuickCollabModal() {
   const showToast = useVaultStore((s) => s.showToast);
 
   const [ecoleId, setEcoleId] = useState('');
+  const [classeId, setClasseId] = useState('');
   const [eleveId, setEleveId] = useState('');
   const [date, setDate] = useState(todayIsoDate());
   const [interlocuteurs, setInterlocuteurs] = useState<TypeInterlocuteur[]>(['titulaire']);
@@ -35,6 +36,7 @@ export function QuickCollabModal() {
   useEffect(() => {
     if (!open || !vault) return;
     setEcoleId(selectedEcoleId !== 'toutes' ? selectedEcoleId : (vault.ecoles[0]?.id ?? ''));
+    setClasseId('');
     setEleveId('');
     setDate(todayIsoDate());
     setInterlocuteurs(['titulaire']);
@@ -46,6 +48,7 @@ export function QuickCollabModal() {
 
   if (!open || !vault) return null;
 
+  const schoolClasses = vault.classesTitulaires.filter((c) => c.ecoleId === ecoleId);
   const schoolStudents = vault.eleves.filter((e) => !e.statutArchive && e.ecoleId === ecoleId);
 
   const toggleInterlocuteur = (id: TypeInterlocuteur) => {
@@ -62,7 +65,7 @@ export function QuickCollabModal() {
       id: `col-${crypto.randomUUID().slice(0, 8)}`,
       ecoleId,
       eleveId: eleve?.id,
-      classeId: eleve?.classeActuelleId,
+      classeId: eleve?.classeActuelleId ?? (classeId || undefined),
       date,
       interlocuteurs,
       objet: objet.trim(),
@@ -97,7 +100,7 @@ export function QuickCollabModal() {
               École
               <select
                 value={ecoleId}
-                onChange={(e) => { setEcoleId(e.target.value); setEleveId(''); }}
+                onChange={(e) => { setEcoleId(e.target.value); setClasseId(''); setEleveId(''); }}
                 className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
               >
                 {vault.ecoles.map((ec) => <option key={ec.id} value={ec.id}>{ec.nom}</option>)}
@@ -115,19 +118,39 @@ export function QuickCollabModal() {
             </label>
           </div>
 
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-            Élève concerné (facultatif — laisser vide pour rôle-conseil classe)
-            <select
-              value={eleveId}
-              onChange={(e) => setEleveId(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-            >
-              <option value="">Soutien-conseil de classe / général</option>
-              {schoolStudents.map((el) => (
-                <option key={el.id} value={el.id}>{getStudentDisplayName(el, discreetMode)}</option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+              Élève (facultatif — vide = Palier 1)
+              <select
+                value={eleveId}
+                onChange={(e) => {
+                  const id = e.target.value;
+                  setEleveId(id);
+                  const found = schoolStudents.find((el) => el.id === id);
+                  if (found) setClasseId(found.classeActuelleId);
+                }}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+              >
+                <option value="">Soutien-conseil classe / général</option>
+                {schoolStudents.map((el) => (
+                  <option key={el.id} value={el.id}>{getStudentDisplayName(el, discreetMode)}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+              Classe titulaire (facultatif)
+              <select
+                value={classeId}
+                onChange={(e) => setClasseId(e.target.value)}
+                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+              >
+                <option value="">Aucune classe précise</option>
+                {schoolClasses.map((c) => (
+                  <option key={c.id} value={c.id}>Gr. {c.nomGroupe} ({c.niveau})</option>
+                ))}
+              </select>
+            </label>
+          </div>
 
           <div>
             <span className="block text-xs font-medium text-slate-600 dark:text-slate-400">Interlocuteurs</span>
@@ -209,17 +232,10 @@ export function QuickCollabModal() {
         </div>
 
         <div className="mt-5 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={closeQuickCollab}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
-          >
+          <button type="button" onClick={closeQuickCollab} className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300">
             Annuler
           </button>
-          <button
-            type="submit"
-            className="rounded-md bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
-          >
+          <button type="submit" className="rounded-md bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-indigo-700">
             Enregistrer
           </button>
         </div>

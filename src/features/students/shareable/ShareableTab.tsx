@@ -1,7 +1,8 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { CheckSquare, Plus, ShieldCheck, Trash2 } from 'lucide-react';
-import type { AdaptationPI, Eleve } from '../../../types/schema';
+import { CheckSquare, FileText, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import type { AdaptationPI, Eleve, TypeBilan } from '../../../types/schema';
 import { todayIsoDate } from '../../../services/sessionSelectors';
+import { useNavContextStore } from '../../../store/useNavContextStore';
 import { useVaultStore } from '../../../store/useVaultStore';
 import { detectThirdPartyNames } from '../../../utils/antiTiers';
 import { AntiTiersBanner } from '../../../components/common/AntiTiersBanner';
@@ -22,7 +23,9 @@ export function ShareableTab({ eleve }: ShareableTabProps) {
   const vault = useVaultStore((s) => s.vault);
   const discreetMode = useVaultStore((s) => s.discreetMode);
   const updateVault = useVaultStore((s) => s.updateVault);
+  const setActiveView = useVaultStore((s) => s.setActiveView);
   const showToast = useVaultStore((s) => s.showToast);
+  const requestOpenBilan = useNavContextStore((s) => s.requestOpenBilan);
 
   const [adaptCat, setAdaptCat] = useState<AdaptationPI['categorie']>('flexibilite');
   const [adaptLabel, setAdaptLabel] = useState('');
@@ -33,6 +36,11 @@ export function ShareableTab({ eleve }: ShareableTabProps) {
   );
 
   if (!vault) return null;
+
+  const openDeliverable = (type: TypeBilan) => {
+    requestOpenBilan({ eleveId: eleve.id, type });
+    setActiveView('bilans');
+  };
 
   const patchEleve = (patch: Partial<Eleve>) => {
     updateVault((curr) => ({
@@ -56,6 +64,31 @@ export function ShareableTab({ eleve }: ShareableTabProps) {
 
   return (
     <div className="space-y-4">
+      {/* Accès direct vers l'éditeur Bilans & Exports pré-rempli */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+          <FileText className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+          Produire un document partageable pré-rempli :
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {([
+            ['fin_vague', 'Bilan fin de vague'],
+            ['avis_aide_techno', 'Avis aides techno'],
+            ['fiche_titulaire', 'Fiche titulaire'],
+            ['prep_PI', 'Contribution PI / SPI'],
+          ] as const).map(([type, label]) => (
+            <button
+              key={type}
+              type="button"
+              onClick={() => openDeliverable(type)}
+              className="rounded-md border border-emerald-600 bg-white px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-600 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Consentement éclairé & Plan d'intervention (PI) */}
       <div className="grid gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-emerald-200 bg-white p-4 dark:border-emerald-900 dark:bg-slate-900">

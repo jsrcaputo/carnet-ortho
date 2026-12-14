@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { Eleve, PalierRAI } from '../../types/schema';
 import { getStudentDisplayName } from '../../services/sessionSelectors';
+import { useNavContextStore } from '../../store/useNavContextStore';
 import { useVaultStore } from '../../store/useVaultStore';
 
 interface StudentsDirectoryProps {
@@ -20,8 +21,9 @@ export function StudentsDirectory({ onSelectEleve, onCreateEleve }: StudentsDire
   const vault = useVaultStore((s) => s.vault);
   const selectedEcoleId = useVaultStore((s) => s.selectedEcoleId);
   const discreetMode = useVaultStore((s) => s.discreetMode);
+  const classeFilter = useNavContextStore((s) => s.directoryClasseFilterId);
+  const setClasseFilter = useNavContextStore((s) => s.setDirectoryClasseFilterId);
 
-  const [classeFilter, setClasseFilter] = useState('toutes');
   const [palierFilter, setPalierFilter] = useState<'tous' | '1' | '2' | '3'>('tous');
   const [piFilter, setPiFilter] = useState<'tous' | 'avec' | 'sans'>('tous');
   const [technoOnly, setTechnoOnly] = useState(false);

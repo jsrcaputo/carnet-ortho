@@ -1,7 +1,8 @@
 import { LandingView } from './components/landing/LandingView';
 import { AppLayout } from './components/layout/AppLayout';
 import { LockScreen } from './components/layout/LockScreen';
-import { MilestonePlaceholder } from './components/placeholders/MilestonePlaceholder';
+import { ReportsView } from './features/reports/ReportsView';
+import { SettingsView } from './features/settings/SettingsView';
 import { StudentsView } from './features/students/StudentsView';
 import { TodayView } from './features/today/TodayView';
 import { WavesView } from './features/waves/WavesView';
@@ -25,15 +26,11 @@ export default function App() {
 
   return (
     <AppLayout>
-      {activeView === 'aujourdhui' ? (
-        <TodayView />
-      ) : activeView === 'vagues' ? (
-        <WavesView />
-      ) : activeView === 'eleves' ? (
-        <StudentsView />
-      ) : (
-        <MilestonePlaceholder />
-      )}
+      {activeView === 'aujourdhui' && <TodayView />}
+      {activeView === 'vagues' && <WavesView />}
+      {activeView === 'eleves' && <StudentsView />}
+      {activeView === 'bilans' && <ReportsView />}
+      {activeView === 'parametres' && <SettingsView />}
     </AppLayout>
   );
 }

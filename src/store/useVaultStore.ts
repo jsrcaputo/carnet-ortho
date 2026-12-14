@@ -13,6 +13,7 @@ import {
   DEMO_PIN,
   MODAL_RESET_STATE,
   readInitialTheme,
+  SESSION_OPEN_RESET,
   THEME_STORAGE_KEY,
   type VaultStoreState,
 } from './vaultStoreTypes';
@@ -27,39 +28,25 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
   fileName: null,
   fileHandle: null,
   ramLockMeta: null,
-  lockedBlob: null,
-  isLocked: false,
-  dirtyCount: 0,
   lastSavedAt: null,
-  activeView: 'aujourdhui',
-  selectedEcoleId: 'toutes',
-  selectedEleveId: null,
-  discreetMode: false,
   theme: readInitialTheme(),
   sidebarCollapsed: false,
-  ...MODAL_RESET_STATE,
   toast: null,
+  ...SESSION_OPEN_RESET,
 
   openDemoVault: async (posteMode = 'partage_ram') => {
     const demo = createDemoVault();
     demo.parametres.pinHash = await hashPin(DEMO_PIN);
     const ramLockMeta = await createRamLockKey(DEMO_PIN, true);
     set({
+      ...SESSION_OPEN_RESET,
       vault: demo,
       isDemo: true,
       sessionPosteMode: posteMode,
       fileName: 'demo-carnet-ortho.ortholock',
       fileHandle: null,
       ramLockMeta,
-      lockedBlob: null,
-      isLocked: false,
-      dirtyCount: 0,
       lastSavedAt: new Date().toISOString(),
-      activeView: 'aujourdhui',
-      selectedEcoleId: 'toutes',
-      selectedEleveId: null,
-      discreetMode: false,
-      ...MODAL_RESET_STATE,
       toast: { message: 'Mode démo chargé (2 écoles, 12 élèves). NIP démo : 1234.', tone: 'info' },
     });
   },
@@ -76,21 +63,14 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
     );
 
     set({
+      ...SESSION_OPEN_RESET,
       vault: payload,
       isDemo: false,
       sessionPosteMode: posteMode,
       fileName: saved.fileName,
       fileHandle: saved.handle,
       ramLockMeta,
-      lockedBlob: null,
-      isLocked: false,
-      dirtyCount: 0,
       lastSavedAt: envelope.savedAt,
-      activeView: 'aujourdhui',
-      selectedEcoleId: 'toutes',
-      selectedEleveId: null,
-      discreetMode: false,
-      ...MODAL_RESET_STATE,
       toast: { message: `Coffre chiffré créé (${saved.fileName}).`, tone: 'success' },
     });
   },
@@ -99,21 +79,14 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
     const { payload, envelope } = await decryptVaultWithPassphrase(rawJson, passphrase);
     const ramLockMeta = await createRamLockKey(passphrase, false);
     set({
+      ...SESSION_OPEN_RESET,
       vault: payload,
       isDemo: false,
       sessionPosteMode: posteMode,
       fileName,
       fileHandle: handle,
       ramLockMeta,
-      lockedBlob: null,
-      isLocked: false,
-      dirtyCount: 0,
       lastSavedAt: envelope.savedAt,
-      activeView: 'aujourdhui',
-      selectedEcoleId: 'toutes',
-      selectedEleveId: null,
-      discreetMode: false,
-      ...MODAL_RESET_STATE,
       toast: { message: `Coffre déchiffré (${fileName}).`, tone: 'success' },
     });
   },
@@ -137,6 +110,19 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
           : `Coffre sauvegardé (${saved.fileName}).`,
         tone: 'success',
       },
+    });
+  },
+
+  updateSessionPin: async (pin) => {
+    const { vault, dirtyCount } = get();
+    if (!vault) return;
+    const pinHash = await hashPin(pin);
+    const ramLockMeta = await createRamLockKey(pin, true);
+    set({
+      vault: { ...vault, parametres: { ...vault.parametres, pinHash } },
+      ramLockMeta,
+      dirtyCount: dirtyCount + 1,
+      toast: { message: 'NIP de verrouillage mis à jour.', tone: 'success' },
     });
   },
 

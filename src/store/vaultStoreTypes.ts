@@ -64,6 +64,7 @@ export interface VaultStoreState {
     posteMode: SessionPosteMode;
   }) => Promise<void>;
   saveVaultWithPassphrase: (passphrase: string, suggestedName?: string) => Promise<void>;
+  updateSessionPin: (pin: string) => Promise<void>;
   lockVault: (reason?: string) => Promise<void>;
   unlockVault: (secret: string) => Promise<void>;
   closeVault: () => void;
@@ -95,6 +96,17 @@ export const MODAL_RESET_STATE = {
   quickProbeContext: null,
   quickCollabOpen: false,
   saveModalOpen: false,
+};
+
+export const SESSION_OPEN_RESET = {
+  lockedBlob: null,
+  isLocked: false,
+  dirtyCount: 0,
+  activeView: 'aujourdhui' as const,
+  selectedEcoleId: 'toutes' as const,
+  selectedEleveId: null,
+  discreetMode: false,
+  ...MODAL_RESET_STATE,
 };
 
 export function readInitialTheme(): 'light' | 'dark' {
